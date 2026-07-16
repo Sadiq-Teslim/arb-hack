@@ -1,17 +1,46 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
-  AiBrain03Icon,
   AiVisionRecognitionIcon,
+  ArrowRight02Icon,
   Camera01Icon,
-  ChartLineData01Icon,
   CheckmarkCircle02Icon,
-  Database01Icon,
+  Factory01Icon,
+  Leaf01Icon,
+  Location01Icon,
   Recycle01Icon,
+  Search01Icon,
   TruckIcon,
   Wallet01Icon
 } from "@hugeicons/core-free-icons";
 import { Brand } from "@/components/AppShell";
 import { Icon } from "@/components/Icon";
+
+const materialStreams = [
+  "Agro residues",
+  "Tyres and RDF",
+  "Mineral by-products",
+  "Animal waste",
+  "Industrial waste"
+];
+
+const workflow = [
+  {
+    icon: Search01Icon,
+    title: "List available material",
+    copy: "Suppliers submit quantity, location, category, photos and availability in minutes."
+  },
+  {
+    icon: Camera01Icon,
+    title: "Review evidence",
+    copy: "CircuFuel checks material evidence and highlights fit, confidence and visible concerns."
+  },
+  {
+    icon: TruckIcon,
+    title: "Move to pickup",
+    copy: "Operations teams approve, schedule and track listings through collection."
+  }
+];
 
 export default function Home() {
   return (
@@ -20,6 +49,12 @@ export default function Home() {
         <div className="shell nav-inner">
           <Brand />
           <nav className="nav-links">
+            <a href="#how" className="nav-text">
+              How it works
+            </a>
+            <a href="#materials" className="nav-text">
+              Materials
+            </a>
             <Link className="btn btn-soft" href="/login">
               Login
             </Link>
@@ -30,88 +65,192 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="shell">
-        <section className="hero">
-          <div className="animate-in">
-            <span className="eyebrow">
-              <Icon icon={AiVisionRecognitionIcon} size={18} /> Verified waste sourcing
-            </span>
-            <h1>Reliable waste supply for cleaner cement production.</h1>
-            <p>
-              CircuFuel helps waste owners list available materials, prove supply quality,
-              and move approved resources into Dangote Cement’s alternative fuel pipeline.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" href="/signup">
-                Create supplier account
-              </Link>
-              <Link className="btn btn-soft" href="/login">
-                Open dashboard
-              </Link>
-            </div>
-          </div>
-
-          <div className="dashboard-preview animate-in">
-            <div className="preview-window">
-              <div className="preview-top">
-                <strong>Alternative fuel intake</strong>
-                <span className="badge">Ready for review</span>
+      <main>
+        <section className="landing-hero">
+          <div className="shell hero-grid">
+            <div className="hero-copy animate-in">
+              <span className="eyebrow">
+                <Icon icon={AiVisionRecognitionIcon} size={18} /> Verified waste sourcing
+              </span>
+              <h1>Reliable alternative fuel supply, without the sourcing chaos.</h1>
+              <p>
+                CircuFuel helps Dangote Cement discover verified waste streams, review
+                supplier evidence, and move approved materials into the pickup queue.
+              </p>
+              <div className="hero-actions">
+                <Link className="btn btn-primary" href="/signup">
+                  List a material <Icon icon={ArrowRight02Icon} size={18} />
+                </Link>
+                <Link className="btn btn-soft" href="/login">
+                  Open review console
+                </Link>
               </div>
-              <div className="preview-grid">
-                <div className="mini-card accent">
-                  <Icon icon={Recycle01Icon} />
-                  <strong>566kt</strong>
-                  <span>recoverable resources tracked</span>
+              <div className="hero-metrics" aria-label="CircuFuel platform highlights">
+                <div>
+                  <strong>5</strong>
+                  <span>material streams</span>
                 </div>
-                <div className="mini-card">
-                  <Icon icon={Camera01Icon} />
-                  <strong>Proof</strong>
-                  <span>photo-backed material checks</span>
+                <div>
+                  <strong>24h</strong>
+                  <span>faster source visibility</span>
                 </div>
-                <div className="mini-card">
-                  <Icon icon={TruckIcon} />
-                  <strong>Route</strong>
-                  <span>Suppliers to pickup teams</span>
+                <div>
+                  <strong>1</strong>
+                  <span>verified intake workflow</span>
                 </div>
-                <div className="mini-card">
-                  <Icon icon={Wallet01Icon} />
-                  <strong>Pay</strong>
-                  <span>secure pickup readiness</span>
+              </div>
+            </div>
+
+            <div className="hero-visual animate-in">
+              <Image
+                src="/circufuel-hero.png"
+                alt="Organized alternative fuel materials near a cement plant"
+                width={1792}
+                height={1024}
+                priority
+              />
+              <div className="hero-float hero-float-top">
+                <span className="badge">Material checked</span>
+                <strong>86% confidence</strong>
+              </div>
+              <div className="hero-float hero-float-bottom">
+                <Icon icon={TruckIcon} />
+                <div>
+                  <strong>Pickup ready</strong>
+                  <span>Ogun supplier yard</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section" id="dashboard">
+        <section className="ticker-band">
+          <div className="shell ticker-row">
+            {materialStreams.map((item) => (
+              <span key={item}>
+                <Icon icon={Recycle01Icon} size={18} /> {item}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="section shell" id="how">
+          <div className="section-head wide">
+            <div>
+              <span className="eyebrow">
+                <Icon icon={CheckmarkCircle02Icon} size={18} /> Built for field reality
+              </span>
+              <h2>One clean path from scattered waste to usable kiln supply.</h2>
+            </div>
+            <p className="muted">
+              CircuFuel gives suppliers a simple front door and gives operations teams a
+              clear queue of materials worth inspecting.
+            </p>
+          </div>
+          <div className="workflow-grid">
+            {workflow.map((item, index) => (
+              <article className="workflow-card" key={item.title}>
+                <span className="step-count">0{index + 1}</span>
+                <Icon icon={item.icon} />
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="proof-section">
+          <div className="shell proof-grid">
+            <div className="proof-panel">
+              <span className="eyebrow">
+                <Icon icon={Factory01Icon} size={18} /> Operations console
+              </span>
+              <h2>Every listing arrives with the context teams need.</h2>
+              <p>
+                See supplier details, quantity, location, price expectation, material
+                category, readiness payment and review status from one focused workspace.
+              </p>
+              <div className="console-card">
+                <div className="console-head">
+                  <strong>Verified intake queue</strong>
+                  <span className="badge">Live review</span>
+                </div>
+                <div className="console-row">
+                  <span>Palm kernel shells</span>
+                  <strong>18 tonnes</strong>
+                  <em>Checked</em>
+                </div>
+                <div className="console-row">
+                  <span>Dried poultry litter</span>
+                  <strong>5 tonnes</strong>
+                  <em>Review</em>
+                </div>
+                <div className="console-row">
+                  <span>Fly ash</span>
+                  <strong>32 tonnes</strong>
+                  <em>Scheduled</em>
+                </div>
+              </div>
+            </div>
+            <div className="insight-stack">
+              <article>
+                <Icon icon={Location01Icon} />
+                <h3>Source by location</h3>
+                <p>Prioritize nearby suppliers and reduce empty trips before dispatch.</p>
+              </article>
+              <article>
+                <Icon icon={Wallet01Icon} />
+                <h3>Confirm readiness</h3>
+                <p>Keep commercial intent visible before teams commit pickup effort.</p>
+              </article>
+              <article>
+                <Icon icon={Leaf01Icon} />
+                <h3>Scale circular supply</h3>
+                <p>Turn informal waste availability into a repeatable sourcing channel.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section shell" id="materials">
           <div className="section-head">
             <div>
               <span className="eyebrow">
-                <Icon icon={ChartLineData01Icon} size={18} /> Built for fast intake
+                <Icon icon={Recycle01Icon} size={18} /> Material streams
               </span>
-              <h2>From waste listing to pickup decision.</h2>
+              <h2>Designed for the fuels and by-products cement teams already evaluate.</h2>
             </div>
-            <p className="muted">
-              Suppliers share what they have, CircuFuel checks the evidence, and operations teams
-              move the best listings forward.
-            </p>
           </div>
-          <div className="cards">
-            <article className="card">
-              <Icon icon={Database01Icon} />
-              <h3>Supplier network</h3>
-              <p className="muted">Capture trusted sources, locations, material types, volume and value.</p>
-            </article>
-            <article className="card">
-              <Icon icon={AiBrain03Icon} />
-              <h3>Evidence review</h3>
-              <p className="muted">Photo-backed checks help flag material fit before teams travel.</p>
-            </article>
-            <article className="card">
-              <Icon icon={CheckmarkCircle02Icon} />
-              <h3>Pickup decisions</h3>
-              <p className="muted">Move each listing from review to approval, scheduling and collection.</p>
-            </article>
+          <div className="material-grid">
+            {[
+              ["Agro-waste", "Palm kernel shells, rice husks, sawdust and nut shells."],
+              ["Animal waste", "Dried poultry litter, bone meal and approved organic residues."],
+              ["Mineral waste", "Fly ash, pozzolanic sand and process by-products."],
+              ["Industrial waste", "Paper, plastics, oils and controlled commercial residues."]
+            ].map(([title, copy]) => (
+              <article className="material-card" key={title}>
+                <Icon icon={Recycle01Icon} />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="cta-band">
+          <div className="shell cta-inner">
+            <div>
+              <span className="eyebrow">CircuFuel for alternative fuel sourcing</span>
+              <h2>Bring verified waste supply into one dependable workflow.</h2>
+            </div>
+            <div className="hero-actions">
+              <Link className="btn btn-green" href="/signup">
+                Create supplier account
+              </Link>
+              <Link className="btn btn-soft" href="/login">
+                Review listings
+              </Link>
+            </div>
           </div>
         </section>
       </main>
