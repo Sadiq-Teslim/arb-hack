@@ -1,0 +1,8 @@
+.next
+node_modules
+.env
+.env.local
+.postgres
+public/uploads/*
+!public/uploads/.gitkeep
+prisma/dev.db

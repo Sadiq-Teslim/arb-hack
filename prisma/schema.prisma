@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPPLIER
+  ADMIN
+}
+
+enum SupplierType {
+  INDIVIDUAL
+  BUSINESS
+  FARM
+  FACTORY
+  RECYCLER
+  ABATTOIR
+  OTHER
+}
+
+enum WasteCategory {
+  AGRO_WASTE
+  ANIMAL_WASTE
+  MINERAL_WASTE
+  INDUSTRIAL_WASTE
+  TYRE_PLASTIC_RDF
+  OTHER
+}
+
+enum ListingStatus {
+  PENDING
+  AI_REVIEWED
+  VERIFIED
+  REJECTED
+  SCHEDULED
+  COLLECTED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model User {
+  id           String           @id @default(cuid())
+  name         String
+  email        String           @unique
+  phone        String?
+  passwordHash String
+  role         Role             @default(SUPPLIER)
+  profile      SupplierProfile?
+  listings     WasteListing[]
+  payments     Payment[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model SupplierProfile {
+  id           String       @id @default(cuid())
+  userId       String       @unique
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  supplierType SupplierType @default(INDIVIDUAL)
+  businessName String?
+  address      String
+  city         String
+  state        String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model WasteListing {
+  id              String             @id @default(cuid())
+  supplierId      String
+  supplier        User               @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  wasteType       String
+  category        WasteCategory
+  quantity        Float
+  unit            String
+  locationAddress String
+  city            String
+  state           String
+  expectedPrice   Float?
+  availableDate   DateTime?
+  notes           String?
+  status          ListingStatus      @default(PENDING)
+  adminFeedback   String?
+  images          ListingImage[]
+  aiVerification  AiVerification?
+  payments        Payment[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+}
+
+model ListingImage {
+  id        String       @id @default(cuid())
+  listingId String
+  listing   WasteListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  createdAt DateTime     @default(now())
+}
+
+model AiVerification {
+  id                  String       @id @default(cuid())
+  listingId           String       @unique
+  listing             WasteListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  detectedWasteType   String
+  matchesClaimedType  Boolean
+  contaminationNotes  String
+  confidenceScore     Int
+  summary             String
+  rawResponse         Json?
+  createdAt           DateTime     @default(now())
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listingId   String?
+  listing     WasteListing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  reference   String        @unique
+  amountKobo  Int
+  status      PaymentStatus @default(PENDING)
+  purpose     String
+  paystackUrl String?
+  metadata    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
